@@ -1,0 +1,178 @@
+{
+  "best_model": "hist_gradient_boosting",
+  "selection_metric": "f1_macro",
+  "seed": 42,
+  "test_size": 0.2,
+  "val_size": 0.2,
+  "feature_columns": [
+    "front_distance_m",
+    "left_distance_m",
+    "right_distance_m",
+    "speed_mps",
+    "steering_angle_deg",
+    "yaw_rate_dps",
+    "distance_closing_rate_mps",
+    "time_to_collision_s",
+    "lateral_clearance_min",
+    "braking_margin_m",
+    "lateral_accel_mps2"
+  ],
+  "classes": {
+    "0": "Safe",
+    "1": "Caution",
+    "2": "High Risk"
+  },
+  "splits": {
+    "train": {
+      "n_rows": 1779,
+      "n_episodes": 36,
+      "class_counts": {
+        "Safe": 1065,
+        "Caution": 590,
+        "High Risk": 124
+      }
+    },
+    "val": {
+      "n_rows": 633,
+      "n_episodes": 12,
+      "class_counts": {
+        "Safe": 346,
+        "Caution": 208,
+        "High Risk": 79
+      }
+    },
+    "test": {
+      "n_rows": 588,
+      "n_episodes": 13,
+      "class_counts": {
+        "Safe": 326,
+        "Caution": 175,
+        "High Risk": 87
+      }
+    }
+  },
+  "validation_metrics": {
+    "logistic_regression": {
+      "accuracy": 0.7203791469194313,
+      "balanced_accuracy": 0.7051344197983914,
+      "f1_macro": 0.6774659521802301,
+      "recall_high_risk": 0.6582278481012658,
+      "recall_per_class": {
+        "Safe": 0.7312138728323699,
+        "Caution": 0.7259615384615384,
+        "High Risk": 0.6582278481012658
+      },
+      "confusion_matrix": [
+        [
+          253,
+          68,
+          25
+        ],
+        [
+          26,
+          151,
+          31
+        ],
+        [
+          7,
+          20,
+          52
+        ]
+      ],
+      "n_rows": 633
+    },
+    "random_forest": {
+      "accuracy": 0.8846761453396524,
+      "balanced_accuracy": 0.815952425175371,
+      "f1_macro": 0.8322705248752499,
+      "recall_high_risk": 0.6075949367088608,
+      "recall_per_class": {
+        "Safe": 0.9364161849710982,
+        "Caution": 0.9038461538461539,
+        "High Risk": 0.6075949367088608
+      },
+      "confusion_matrix": [
+        [
+          324,
+          22,
+          0
+        ],
+        [
+          11,
+          188,
+          9
+        ],
+        [
+          4,
+          27,
+          48
+        ]
+      ],
+      "n_rows": 633
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.9320695102685624,
+      "balanced_accuracy": 0.9041618121884457,
+      "f1_macro": 0.9120029673221163,
+      "recall_high_risk": 0.8481012658227848,
+      "recall_per_class": {
+        "Safe": 0.9797687861271677,
+        "Caution": 0.8846153846153846,
+        "High Risk": 0.8481012658227848
+      },
+      "confusion_matrix": [
+        [
+          339,
+          6,
+          1
+        ],
+        [
+          17,
+          184,
+          7
+        ],
+        [
+          3,
+          9,
+          67
+        ]
+      ],
+      "n_rows": 633
+    }
+  },
+  "test_metrics_best_model": {
+    "accuracy": 0.8826530612244898,
+    "balanced_accuracy": 0.8292277057498127,
+    "f1_macro": 0.8570276284928852,
+    "recall_high_risk": 0.7126436781609196,
+    "recall_per_class": {
+      "Safe": 0.9693251533742331,
+      "Caution": 0.8057142857142857,
+      "High Risk": 0.7126436781609196
+    },
+    "confusion_matrix": [
+      [
+        316,
+        10,
+        0
+      ],
+      [
+        32,
+        141,
+        2
+      ],
+      [
+        9,
+        16,
+        62
+      ]
+    ],
+    "n_rows": 588
+  },
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  }
+}
