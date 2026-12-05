@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Generated locally; reproduce with the quickstart commands.
+data/*.csv
+models/*.joblib
