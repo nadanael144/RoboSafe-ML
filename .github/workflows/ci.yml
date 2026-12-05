@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  MPLBACKEND: Agg
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Smoke test (generate -> train -> evaluate)
+        run: |
+          OUT="$RUNNER_TEMP/smoke"
+          python -m robosafe.generate_data --n-rows 1500 --output "$OUT/telemetry.csv"
+          python -m robosafe.train --data "$OUT/telemetry.csv" \
+            --model-path "$OUT/model.joblib" --metrics-path "$OUT/training_metrics.json"
+          python -m robosafe.evaluate --data "$OUT/telemetry.csv" \
+            --model-path "$OUT/model.joblib" --training-metrics "$OUT/training_metrics.json" \
+            --report-dir "$OUT/reports" --n-repeats 3
+          test -s "$OUT/reports/metrics.json"
+          test -s "$OUT/reports/evaluation_report.md"
+          test -s "$OUT/reports/figures/confusion_matrix.png"
+          test -s "$OUT/reports/figures/feature_importance.png"
